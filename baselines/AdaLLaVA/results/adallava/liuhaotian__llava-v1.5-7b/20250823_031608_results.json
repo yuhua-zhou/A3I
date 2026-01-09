@@ -1,0 +1,115 @@
+{
+  "results": {
+    "seedbench": {
+      "alias": "seedbench",
+      "seed_image,none": 0.0,
+      "seed_image_stderr,none": "N/A",
+      "seed_all,none": 0.017231795441912175,
+      "seed_all_stderr,none": "N/A",
+      "seed_video,none": 0.08251264306627629,
+      "seed_video_stderr,none": "N/A"
+    }
+  },
+  "group_subtasks": {
+    "seedbench": []
+  },
+  "configs": {
+    "seedbench": {
+      "task": "seedbench",
+      "dataset_path": "lmms-lab/SEED-Bench",
+      "dataset_kwargs": {
+        "token": true
+      },
+      "test_split": "test",
+      "full_docs": false,
+      "process_results_use_image": false,
+      "doc_to_visual": "<function seed_doc_to_visual at 0x7faf6e704f70>",
+      "doc_to_text": "<function seed_doc_to_text at 0x7faf6e715790>",
+      "doc_to_target": "answer",
+      "process_results": "<function seed_process_result at 0x7faf6e715f70>",
+      "description": "",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "seed_image",
+          "aggregation": "<function seed_aggregation_result at 0x7faf6e718790>",
+          "higher_is_better": true
+        },
+        {
+          "metric": "seed_video",
+          "aggregation": "<function seed_aggregation_result at 0x7faf6e718ee0>",
+          "higher_is_better": true
+        },
+        {
+          "metric": "seed_all",
+          "aggregation": "<function seed_aggregation_result at 0x7faf6e71b670>",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "generate_until",
+      "generation_kwargs": {
+        "until": [
+          "ASSISTANT:"
+        ],
+        "image_aspect_ratio": "original"
+      },
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": [
+        {
+          "version": 0.0
+        }
+      ]
+    }
+  },
+  "versions": {
+    "seedbench": "Yaml"
+  },
+  "n-shot": {
+    "seedbench": 0
+  },
+  "higher_is_better": {
+    "seedbench": {
+      "seed_image": true,
+      "seed_video": true,
+      "seed_all": true
+    }
+  },
+  "n-samples": {
+    "seedbench": {
+      "original": 17990,
+      "effective": 17990
+    }
+  },
+  "config": {
+    "model": "llava",
+    "model_args": "pretrained=liuhaotian/llava-v1.5-7b,device_map=auto,model_name=adallava,model_base=checkpoints/ada-llava-L-v1.5-7b/",
+    "batch_size": "1",
+    "batch_sizes": [],
+    "device": null,
+    "use_cache": null,
+    "limit": null,
+    "bootstrap_iters": 100000,
+    "gen_kwargs": "",
+    "random_seed": 0,
+    "numpy_seed": 1234,
+    "torch_seed": 1234,
+    "fewshot_seed": 1234
+  },
+  "git_hash": "af00538",
+  "date": "20250823_031608",
+  "task_hashes": {},
+  "model_source": "llava",
+  "model_name": "liuhaotian/llava-v1.5-7b",
+  "model_name_sanitized": "liuhaotian__llava-v1.5-7b",
+  "system_instruction": null,
+  "system_instruction_sha": null,
+  "fewshot_as_multiturn": false,
+  "chat_template": null,
+  "chat_template_sha": null,
+  "start_time": 836386.443500814,
+  "end_time": 1026729.379249007,
+  "total_evaluation_time_seconds": "190342.93574819295"
+}

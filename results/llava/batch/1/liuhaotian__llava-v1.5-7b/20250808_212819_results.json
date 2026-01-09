@@ -1,0 +1,413 @@
+{
+  "results": {
+    "ai2d": {
+      "alias": "ai2d",
+      "exact_match,flexible-extract": 0.5518134715025906,
+      "exact_match_stderr,flexible-extract": 0.008950704796242753
+    },
+    "gqa": {
+      "alias": "gqa",
+      "exact_match,none": 0.6191763396406423,
+      "exact_match_stderr,none": 0.004329927327142374
+    },
+    "mme": {
+      "alias": "mme",
+      "mme_cognition_score,none": 355.7142857142857,
+      "mme_cognition_score_stderr,none": "N/A",
+      "mme_perception_score,none": 1509.1288515406163,
+      "mme_perception_score_stderr,none": "N/A"
+    },
+    "pope": {
+      "alias": "pope",
+      "pope_accuracy,none": 0.8695555555555555,
+      "pope_accuracy_stderr,none": "N/A",
+      "pope_precision,none": 0.9380927291886196,
+      "pope_precision_stderr,none": "N/A",
+      "pope_recall,none": 0.7913333333333333,
+      "pope_recall_stderr,none": "N/A",
+      "pope_f1_score,none": 0.8584860173577628,
+      "pope_f1_score_stderr,none": "N/A",
+      "pope_yes_ratio,none": 0.5,
+      "pope_yes_ratio_stderr,none": "N/A"
+    }
+  },
+  "group_subtasks": {
+    "ai2d": [],
+    "gqa": [],
+    "mme": [],
+    "pope": []
+  },
+  "configs": {
+    "ai2d": {
+      "task": "ai2d",
+      "dataset_path": "lmms-lab/ai2d",
+      "dataset_kwargs": {
+        "token": true
+      },
+      "test_split": "test",
+      "full_docs": false,
+      "process_results_use_image": false,
+      "doc_to_visual": "<function ai2d_doc_to_visual at 0x7f5a3a4d2430>",
+      "doc_to_text": "<function ai2d_doc_to_text at 0x7f5a3a4d2700>",
+      "doc_to_target": "<function ai2d_doc_to_target at 0x7f5a3a4d2b80>",
+      "description": "",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "exact_match",
+          "aggregation": "mean",
+          "higher_is_better": true,
+          "ignore_case": true,
+          "ignore_punctuation": true
+        }
+      ],
+      "output_type": "generate_until",
+      "generation_kwargs": {
+        "max_new_tokens": 16,
+        "temperature": 0.0,
+        "do_sample": false,
+        "until": [
+          "\n\n"
+        ]
+      },
+      "repeats": 1,
+      "filter_list": [
+        {
+          "name": "flexible-extract",
+          "filter": [
+            {
+              "function": "<class 'utils.MultiChoiceRegexFilter'>",
+              "group_select": 0,
+              "ignore_case": true,
+              "ignore_punctuation": true,
+              "regex_pattern": "([A-Z])\\."
+            }
+          ]
+        }
+      ],
+      "should_decontaminate": false,
+      "metadata": [
+        {
+          "version": 0.0
+        }
+      ],
+      "lmms_eval_specific_kwargs": {
+        "default": {
+          "prompt_format": "mcq",
+          "pre_prompt": "",
+          "post_prompt": "\nAnswer with the option's letter from the given choices directly."
+        },
+        "gpt4v": {
+          "prompt_format": "mcq",
+          "pre_prompt": "",
+          "post_prompt": "\nAbove choices are given in {option}. {content} format.\nPlease answer with the option letter from the given choices directly."
+        },
+        "qwen_vl": {
+          "prompt_format": "qa",
+          "pre_prompt": "",
+          "post_prompt": " Answer:"
+        },
+        "xcomposer2_4khd": {
+          "prompt_format": "mcq_xcomposer",
+          "pre_prompt": "[UNUSED_TOKEN_146]user\nQuestion: ",
+          "post_prompt": "[UNUSED_TOKEN_145]\n[UNUSED_TOKEN_146]assistant\nThe answer is"
+        },
+        "prompt_format": "mcq",
+        "pre_prompt": "",
+        "post_prompt": "\nAnswer with the option's letter from the given choices directly."
+      },
+      "model_specific_target_kwargs": {
+        "default": "mcq",
+        "qwen_vl": "qa"
+      }
+    },
+    "gqa": {
+      "task": "gqa",
+      "dataset_path": "lmms-lab/GQA",
+      "dataset_name": "testdev_balanced_instructions",
+      "dataset_kwargs": {
+        "token": true
+      },
+      "test_split": "testdev",
+      "full_docs": false,
+      "process_results_use_image": false,
+      "doc_to_visual": "<function gqa_doc_to_visual at 0x7f5a3a359310>",
+      "doc_to_text": "<function gqa_doc_to_text at 0x7f5a35a8d3a0>",
+      "doc_to_target": "answer",
+      "description": "",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "exact_match",
+          "aggregation": "mean",
+          "higher_is_better": true,
+          "ignore_case": true,
+          "ignore_punctuation": true
+        }
+      ],
+      "output_type": "generate_until",
+      "generation_kwargs": {
+        "max_new_tokens": 16,
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "num_beams": 1,
+        "do_sample": false,
+        "until": [
+          "\n\n"
+        ]
+      },
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": [
+        {
+          "version": 0.0
+        }
+      ],
+      "lmms_eval_specific_kwargs": {
+        "default": {
+          "pre_prompt": "",
+          "post_prompt": "\nAnswer the question using a single word or phrase."
+        },
+        "qwen_vl": {
+          "pre_prompt": "",
+          "post_prompt": " Answer:"
+        },
+        "pre_prompt": "",
+        "post_prompt": "\nAnswer the question using a single word or phrase."
+      }
+    },
+    "mme": {
+      "task": "mme",
+      "dataset_path": "lmms-lab/MME",
+      "dataset_kwargs": {
+        "token": true
+      },
+      "test_split": "test",
+      "full_docs": false,
+      "process_results_use_image": false,
+      "doc_to_visual": "<function mme_doc_to_visual at 0x7f5a35a8db80>",
+      "doc_to_text": "<function mme_doc_to_text at 0x7f5a35a718b0>",
+      "doc_to_target": "answer",
+      "process_results": "<function mme_process_results at 0x7f5a35a713a0>",
+      "description": "",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "mme_perception_score",
+          "aggregation": "<function mme_aggregate_results at 0x7f5a358f3040>",
+          "higher_is_better": true
+        },
+        {
+          "metric": "mme_cognition_score",
+          "aggregation": "<function mme_aggregate_results at 0x7f5a358f3430>",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "generate_until",
+      "generation_kwargs": {
+        "max_new_tokens": 16,
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "num_beams": 1,
+        "do_sample": false,
+        "until": [
+          "\n\n"
+        ]
+      },
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": [
+        {
+          "version": 0.0
+        }
+      ],
+      "lmms_eval_specific_kwargs": {
+        "default": {
+          "pre_prompt": "",
+          "post_prompt": "\nAnswer the question using a single word or phrase."
+        },
+        "gpt4v": {
+          "pre_prompt": "",
+          "post_prompt": "\nAnswer the question with Yes or No."
+        },
+        "qwen_vl": {
+          "pre_prompt": "",
+          "post_prompt": " Answer:"
+        },
+        "otterhd": {
+          "pre_prompt": "",
+          "post_prompt": " Answer:"
+        },
+        "xcomposer2_4khd": {
+          "pre_prompt": "[UNUSED_TOKEN_146]user\n",
+          "post_prompt": " Answer this question briefly[UNUSED_TOKEN_145]\n[UNUSED_TOKEN_146]assistant\n"
+        },
+        "plm": {
+          "pre_prompt": "",
+          "post_prompt": ""
+        },
+        "pre_prompt": "",
+        "post_prompt": "\nAnswer the question using a single word or phrase."
+      }
+    },
+    "pope": {
+      "task": "pope",
+      "dataset_path": "lmms-lab/POPE",
+      "dataset_kwargs": {
+        "token": true
+      },
+      "test_split": "test",
+      "full_docs": false,
+      "process_results_use_image": false,
+      "doc_to_visual": "<function pope_doc_to_visual at 0x7f5a358f3b80>",
+      "doc_to_text": "<function pope_doc_to_text at 0x7f5a358f38b0>",
+      "doc_to_target": "answer",
+      "process_results": "<function pope_process_results at 0x7f5a359133a0>",
+      "description": "",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "pope_accuracy",
+          "aggregation": "<function pope_aggregate_accuracy at 0x7f5a359138b0>",
+          "higher_is_better": true
+        },
+        {
+          "metric": "pope_precision",
+          "aggregation": "<function pope_aggregate_precision at 0x7f5a35913dc0>",
+          "higher_is_better": true
+        },
+        {
+          "metric": "pope_recall",
+          "aggregation": "<function pope_aggregate_recall at 0x7f5a35aa5310>",
+          "higher_is_better": true
+        },
+        {
+          "metric": "pope_f1_score",
+          "aggregation": "<function pope_aggregate_f1_score at 0x7f5a35aa5820>",
+          "higher_is_better": true
+        },
+        {
+          "metric": "pope_yes_ratio",
+          "aggregation": "<function pope_aggregate_yes_ratio at 0x7f5a35aa5d30>",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "generate_until",
+      "generation_kwargs": {
+        "max_new_tokens": 128,
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "num_beams": 1,
+        "do_sample": false,
+        "until": [
+          "\n\n"
+        ]
+      },
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": [
+        {
+          "version": 0.0
+        }
+      ],
+      "lmms_eval_specific_kwargs": {
+        "default": {
+          "pre_prompt": "",
+          "post_prompt": "\nAnswer the question using a single word or phrase."
+        },
+        "plm": {
+          "pre_prompt": "",
+          "post_prompt": "\nYour response must be concise."
+        },
+        "pre_prompt": "",
+        "post_prompt": "\nAnswer the question using a single word or phrase."
+      }
+    }
+  },
+  "versions": {
+    "ai2d": "Yaml",
+    "gqa": "Yaml",
+    "mme": "Yaml",
+    "pope": "Yaml"
+  },
+  "n-shot": {
+    "ai2d": 0,
+    "gqa": 0,
+    "mme": 0,
+    "pope": 0
+  },
+  "higher_is_better": {
+    "ai2d": {
+      "exact_match": true
+    },
+    "gqa": {
+      "exact_match": true
+    },
+    "mme": {
+      "mme_perception_score": true,
+      "mme_cognition_score": true
+    },
+    "pope": {
+      "pope_accuracy": true,
+      "pope_precision": true,
+      "pope_recall": true,
+      "pope_f1_score": true,
+      "pope_yes_ratio": true
+    }
+  },
+  "n-samples": {
+    "pope": {
+      "original": 9000,
+      "effective": 9000
+    },
+    "mme": {
+      "original": 2374,
+      "effective": 2374
+    },
+    "gqa": {
+      "original": 12578,
+      "effective": 12578
+    },
+    "ai2d": {
+      "original": 3088,
+      "effective": 3088
+    }
+  },
+  "config": {
+    "model": "llava",
+    "model_args": "pretrained=liuhaotian/llava-v1.5-7b,device_map=auto",
+    "batch_size": "1",
+    "batch_sizes": [],
+    "device": null,
+    "use_cache": null,
+    "limit": null,
+    "bootstrap_iters": 100000,
+    "gen_kwargs": "",
+    "random_seed": 0,
+    "numpy_seed": 1234,
+    "torch_seed": 1234,
+    "fewshot_seed": 1234
+  },
+  "git_hash": null,
+  "date": "20250808_212819",
+  "task_hashes": {},
+  "model_source": "llava",
+  "model_name": "liuhaotian/llava-v1.5-7b",
+  "model_name_sanitized": "liuhaotian__llava-v1.5-7b",
+  "system_instruction": null,
+  "system_instruction_sha": null,
+  "fewshot_as_multiturn": false,
+  "chat_template": null,
+  "chat_template_sha": null,
+  "start_time": 10567821.294946391,
+  "end_time": 10570928.14818192,
+  "total_evaluation_time_seconds": "3106.8532355297357"
+}

@@ -1,0 +1,121 @@
+{
+  "results": {
+    "mmbench_en_dev": {
+      "alias": "mmbench_en_dev",
+      "gpt_eval_score,none": 61.68384879725086,
+      "gpt_eval_score_stderr,none": "N/A",
+      "submission,none": null,
+      "submission_stderr,none": "N/A"
+    }
+  },
+  "group_subtasks": {
+    "mmbench_en_dev": []
+  },
+  "configs": {
+    "mmbench_en_dev": {
+      "task": "mmbench_en_dev",
+      "dataset_path": "lmms-lab/MMBench",
+      "dataset_name": "en",
+      "dataset_kwargs": {
+        "token": true
+      },
+      "test_split": "dev",
+      "full_docs": false,
+      "process_results_use_image": false,
+      "doc_to_visual": "<function mmbench_doc_to_visual at 0x7f85cf15aee0>",
+      "doc_to_text": "<function mmbench_doc_to_text at 0x7f85cf1655e0>",
+      "doc_to_target": "answer",
+      "process_results": "<function mmbench_process_results at 0x7f85cf165b80>",
+      "description": "",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "gpt_eval_score",
+          "aggregation": "<function mmbench_aggregate_dev_results_eval at 0x7f85cf15a790>",
+          "higher_is_better": true
+        },
+        {
+          "metric": "submission",
+          "aggregation": "<function mmbench_aggregate_dev_results_submission at 0x7f85cf15ad30>",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "generate_until",
+      "generation_kwargs": {
+        "until": [
+          "ASSISTANT:"
+        ],
+        "max_new_tokens": 1024,
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "num_beams": 1,
+        "do_sample": false,
+        "image_aspect_ratio": "original"
+      },
+      "repeats": 1,
+      "should_decontaminate": false,
+      "lmms_eval_specific_kwargs": {
+        "default": {
+          "pre_prompt": "",
+          "post_prompt": "\nAnswer with the option's letter from the given choices directly."
+        },
+        "pre_prompt": "",
+        "post_prompt": "\nAnswer with the option's letter from the given choices directly."
+      },
+      "model_specific_generation_kwargs": {
+        "llava": {
+          "image_aspect_ratio": "original"
+        }
+      }
+    }
+  },
+  "versions": {
+    "mmbench_en_dev": "Yaml"
+  },
+  "n-shot": {
+    "mmbench_en_dev": 0
+  },
+  "higher_is_better": {
+    "mmbench_en_dev": {
+      "gpt_eval_score": true,
+      "submission": true
+    }
+  },
+  "n-samples": {
+    "mmbench_en_dev": {
+      "original": 4329,
+      "effective": 4329
+    }
+  },
+  "config": {
+    "model": "llava",
+    "model_args": "pretrained=liuhaotian/llava-v1.5-13b,device_map=auto",
+    "batch_size": "4",
+    "batch_sizes": [],
+    "device": null,
+    "use_cache": null,
+    "limit": null,
+    "bootstrap_iters": 100000,
+    "gen_kwargs": "",
+    "random_seed": 0,
+    "numpy_seed": 1234,
+    "torch_seed": 1234,
+    "fewshot_seed": 1234
+  },
+  "git_hash": null,
+  "date": "20250728_151830",
+  "task_hashes": {},
+  "model_source": "llava",
+  "model_name": "liuhaotian/llava-v1.5-13b",
+  "model_name_sanitized": "liuhaotian__llava-v1.5-13b",
+  "system_instruction": null,
+  "system_instruction_sha": null,
+  "fewshot_as_multiturn": false,
+  "chat_template": null,
+  "chat_template_sha": null,
+  "start_time": 9595232.540437369,
+  "end_time": 9602565.187882412,
+  "total_evaluation_time_seconds": "7332.647445043549"
+}
